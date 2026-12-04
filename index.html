@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jeremia Haapasalmi – Projects</title>
+  <meta name="description" content="Projects in automation, robotics and product development by Jeremia Haapasalmi." />
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#16181b" />
+
+  <!-- Linkin esikatselu (LinkedIn, WhatsApp, Slack, X ...).
+       Kun sivu on julkaistu, vaihda og:image ja og:url täydellisiksi osoitteiksi,
+       esim. https://jeremiahaapasalmi.fi/img/og-image.jpg – LinkedIn ei lue suhteellisia polkuja. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jeremia Haapasalmi – Portfolio" />
+  <meta property="og:description" content="Projects in automation, robotics and product development." />
+  <meta property="og:image" content="img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A humanoid robot overlooking San Francisco at night, next to the title Portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="topbar" id="topbar">
+  <a href="#top" class="brand keep">J. HAAPASALMI</a>
+  <nav>
+    <a href="#cobra" class="keep">Cobra</a>
+    <a href="#robotics">Robotics</a>
+    <a href="#gripper">Gripper</a>
+    <a href="#neural">Neural nets</a>
+    <a href="#more">More</a>
+    <a href="#contact" class="keep">Contact</a>
+  </nav>
+</header>
+
+<!-- ═════════════════════════ KANSI ═════════════════════════ -->
+<section class="hero" id="top">
+  <img src="img/hero-sf-robot.jpg" alt="A humanoid robot on a rooftop terrace overlooking San Francisco at night" />
+  <p class="hero-title">Portfolio</p>
+  <p class="hero-caption">Photo: San Francisco</p>
+</section>
+
+<!-- ═════════════════════════ PROFIILI ═════════════════════════ -->
+<section class="profile-band">
+  <div class="profile-inner">
+    <img class="profile-avatar" src="img/profile-golden-gate.jpg" alt="Jeremia Haapasalmi" />
+    <div class="profile-id">
+      <h1>Jeremia Haapasalmi</h1>
+      <p class="profile-role">Automation engineering student, Tampere University</p>
+      <p class="profile-lede">Projects in automation, robotics and product development.</p>
+    </div>
+    <nav class="profile-links" aria-label="Contact">
+      <a href="mailto:jeremia.haapasalmi@icloud.com">Email</a>
+      <a href="https://www.linkedin.com/in/jehaa/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Jereeli" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</section>
+
+<!-- ═════════════════════════ 01 COBRA ═════════════════════════ -->
+<section class="cobra" id="cobra">
+  <div class="wrap">
+
+    <!-- Huomion herättäjä heti alkuun -->
+    <div class="cobra-quote">
+      <blockquote>
+        “We selected Cobra Medical as one of the most promising defence tech startups in the Nordic region.”
+        <cite>Define, Finland's Defence Tech Accelerator</cite>
+      </blockquote>
+      <figure class="cert">
+        <img src="img/define-certificate.jpg" alt="Define accelerator certificate of completion for Cobra Medical Oy" />
+      </figure>
+    </div>
+
+    <div class="cobra-head">
+      <div>
+        <h2>Cobra TQ-1</h2>
+        <p class="lead">
+          A fully automatic tourniquet for military and first-aid use. The user doesn't have to apply any
+          force, because the device generates the tightening force itself.
+        </p>
+        <p class="role">CTO &amp; product development, Cobra Medical Oy. I designed and built the prototype from scratch.</p>
+      </div>
+      <figure class="hero-photo">
+        <img src="img/cobra-prototype-worn.jpg" alt="Working Cobra TQ-1 prototype worn on the thigh" />
+      </figure>
+    </div>
+
+    <aside class="confidential" role="note">
+      <span class="confidential-label">Confidential product</span>
+      <p>
+        <strong>The product I'm proudest of.</strong> Unfortunately, how it works and the actual design are
+        Cobra Medical's trade secrets, so I can't show them here.
+      </p>
+    </aside>
+
+    <div class="cols-3">
+      <div>
+        <h3>The problem we tried to solve</h3>
+        <p>
+          A tourniquet only saves a life if it's tight enough. In a study of 79 tourniquets applied on the
+          battlefield, 83% were too loose to stop arterial blood flow.<sup><a href="https://pubmed.ncbi.nlm.nih.gov/23536455/" target="_blank" rel="noopener">[1]</a></sup>
+          Tightening a conventional tourniquet takes strength and fine motor skills, which are hard to come by
+          when you're wounded, under stress or have cold hands.
+        </p>
+        <p>
+          We wanted to make tourniquets easier to use: a tourniquet that stops life-threatening bleeding without
+          requiring any force or fine motor skills from the user.
+        </p>
+      </div>
+      <div>
+        <h3>What I built</h3>
+        <p>
+          I designed an automatic tourniquet from start to finish. It tightens in about one second, and the user
+          doesn't have to apply any force.
+        </p>
+        <p>
+          The prototype I built sparked interest in the United States, and the Finnish Defence Forces liked it
+          so much that they ordered a prototype batch from us.
+        </p>
+      </div>
+      <figure class="render">
+        <img src="img/cobra-tq1-concept.png" alt="Concept render of the Cobra TQ-1 tourniquet" />
+        <figcaption>Concept sketch. The actual design is a trade secret, so I can't show how it works.</figcaption>
+      </figure>
+    </div>
+
+    <div class="cols-2">
+      <div>
+        <h3>San Francisco and Slush</h3>
+        <p>
+          We pitched to investors in San Francisco and Silicon Valley, presented Cobra Medical at Slush,
+          completed the Define accelerator and reached the finals of several pitch competitions.
+        </p>
+        <p>We also manufactured a test batch of six prototypes for the Finnish Defence Forces.</p>
+        <p class="source">[1] Kragh JF et al. <a href="https://pubmed.ncbi.nlm.nih.gov/23536455/" target="_blank" rel="noopener">Forward assessment of 79 prehospital battlefield tourniquets used in the current war</a>. J Spec Oper Med. 2012;12(4):33–38.</p>
+      </div>
+      <figure>
+        <img src="img/sf-golden-gate.jpg" alt="Golden Gate Bridge seen from the Marin Headlands" />
+        <figcaption>San Francisco.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="press-title">In the press</h3>
+    <div class="press">
+      <a href="https://www.aamulehti.fi/tiedejateknologia/art-2000012414956.html" target="_blank" rel="noopener">
+        <img class="press-img" src="img/press-aamulehti.jpg" alt="The Cobra Medical team at Slush" />
+        <div class="press-body">
+          <span class="outlet">Aamulehti</span>
+          <span class="headline">Tamperelaisten parikymppisten opiskelijoiden yritys esillä Slushissa – huippusalaista ideaa on esitelty jo Yhdysvalloissa</span>
+          <span class="credit">Photo: Kati Länsikylä / Aamulehti</span>
+        </div>
+      </a>
+      <a href="https://www.kauppalehti.fi/uutiset/a/c187af77-70ee-4afa-be85-3fea02ace1f2" target="_blank" rel="noopener">
+        <img class="press-img" src="img/press-kauppalehti.jpg" alt="Young Finnish startup founders, including Jeremia Haapasalmi" />
+        <div class="press-body">
+          <span class="outlet">Kauppalehti</span>
+          <span class="headline">Joukko suomalaisia startup-yrittäjiä lensi Kaliforniaan, jossa rahoituskierroksen koolle ”suurin piirtein naurettiin”</span>
+          <span class="credit">Photo: Outi Järvinen / Kauppalehti</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="links">
+      <a class="btn" href="https://drive.google.com/file/d/1-236ngnlR88A4S3cKjbVeyygNQlbQy4I/view?usp=sharing" target="_blank" rel="noopener">Pitch deck ↗</a>
+      <a class="btn" href="https://cobramedical.fi/" target="_blank" rel="noopener">cobramedical.fi ↗</a>
+    </div>
+  </div>
+</section>
+<!-- ═════════════════════════ 02 ROBOTIIKKA ═════════════════════════ -->
+<article class="chapter" id="robotics">
+  <header class="chapter-head wrap">
+    <div>
+      <h2>Programming an ABB GoFa</h2>
+      <p class="lead">Two robot programming tasks with an ABB GoFa collaborative robot: a pick-and-place
+        task on the real robot and a path-following task in RobotStudio.</p>
+    </div>
+    <figure class="head-img">
+      <a class="video-thumb" data-yt="Sp7M15MI6Ak" href="https://youtu.be/Sp7M15MI6Ak" title="Watch the RobotStudio video">
+        <img src="img/gofa-robotstudio.jpg" alt="ABB GoFa tracing an outline on a table in RobotStudio – click to play video" />
+      </a>
+    </figure>
+  </header>
+
+  <div class="chapter-body">
+    <div class="text">
+
+
+      <h3>Pick and place on the real robot</h3>
+      <p>The robot picks up a pen from one cup and places it in another.</p>
+
+      <h3>Tracing an outline in RobotStudio</h3>
+      <p>In simulation, the GoFa traces the outline of a shape on a table.</p>
+    </div>
+
+    <aside class="side">
+      <figure class="native">
+        <a class="video-thumb" data-yt="piDYb-8Jo-A" data-vertical href="https://youtube.com/shorts/piDYb-8Jo-A" title="Watch the pick-and-place video">
+          <img src="img/gofa-pick-and-place.jpg" alt="ABB GoFa moving a pen between cups – click to play video" />
+        </a>
+        <figcaption><span class="mono">Video</span> Pick and place on the real robot.</figcaption>
+      </figure>
+    </aside>
+  </div>
+</article>
+
+<!-- ═════════════════════════ 03 TARTTUJA ═════════════════════════ -->
+<article class="chapter" id="gripper">
+  <header class="chapter-head wrap">
+    <div>
+      <h2>A pneumatic gripper for DHL boxes</h2>
+      <p class="lead">A pneumatically actuated robot gripper designed to lift and move boxes of different sizes.
+        The requirement: handle every DHL standard box size and move it reliably between positions.</p>
+    </div>
+    <figure class="head-img"><img src="img/gripper-robot-cell.jpg" alt="Industrial ABB robot with a gripper above stacked DHL boxes" /></figure>
+  </header>
+
+  <div class="chapter-body">
+    <div class="text">
+
+
+      <h3>The task</h3>
+      <p>The assignment was to design and 3D-model a device that lets a robot pick up a DHL box of any
+        standard size and move it off a cart. The gripper could not be built around one box: it had to
+        adapt to every size in DHL's range and still hold each box securely while it was moved.</p>
+
+      <h3>Design</h3>
+      <div class="grid-2">
+        <figure><img src="img/gripper-render-1.jpg" alt="Gripper render holding a box" /><figcaption>Gripper holding a box.</figcaption></figure>
+        <figure><img src="img/gripper-render-2.jpg" alt="Gripper render, open" /><figcaption>Gripper assembly.</figcaption></figure>
+        <figure><img src="img/gripper-drawing-assembly.jpg" alt="Assembly drawing of the gripper in three positions" /><figcaption>Assembly drawing, three positions.</figcaption></figure>
+        <figure><img src="img/gripper-drawing-parts.jpg" alt="Exploded drawing and parts list" /><figcaption>Exploded view and parts list.</figcaption></figure>
+      </div>
+
+      <h3>Result</h3>
+      <figure class="native wide">
+        <a class="video-thumb" data-yt="swyA3pB_s3A" href="https://www.youtube.com/watch?v=swyA3pB_s3A">
+          <img src="img/gripper-video-thumb.jpg" alt="Gripper animation video" />
+        </a>
+        <figcaption><span class="mono">Video</span> Gripper animation.</figcaption>
+      </figure>
+    </div>
+
+    <aside class="side">
+      <figure>
+        <img src="img/gripper-dhl-boxes.jpg" alt="Stacked black DHL boxes on a shelf" />
+        <figcaption>The DHL boxes it had to handle.</figcaption>
+      </figure>
+    </aside>
+  </div>
+</article>
+
+<!-- ═════════════════════════ 04 NEUROVERKOT (tiivis) ═════════════════════════ -->
+<section class="nn wrap" id="neural">
+  <div class="nn-grid">
+    <div>
+      <h2>Neural networks</h2>
+      <p class="lead">Networks I built and trained in PyTorch on a deep learning course.</p>
+      <ul class="nn-list">
+        <li><strong>GAN</strong> that learns to draw handwritten digits (MNIST) from random noise. The generator and discriminator are trained against each other; my best generator reached an FID of 22.</li>
+        <li><strong>U-Net CNN</strong> that removes noise from photos (STL-10), trained on pairs of noisy and clean images.</li>
+        <li><strong>Transformer</strong> that translates French sentences into English, using self- and cross-attention and generating the translation word by word.</li>
+        <li><strong>LSTM</strong> that writes new text one character at a time after training on <em>Alice's Adventures in Wonderland</em>.</li>
+        <li><strong>Sound classifier</strong> that recognises 50 environmental sounds, such as rain, a dog barking or a chainsaw, from log-mel spectrograms. The main work was a systematic hyper-parameter search over learning rate, batch size, depth, kernel size and dropout.</li>
+      </ul>
+    </div>
+    <figure class="nn-video">
+      <video src="img/gan-training-loop.mp4" poster="img/gan-final-frame.jpg" autoplay muted loop playsinline></video>
+      <figcaption>The GAN's output during training, sped up.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═════════════════════════ 05 REMMI ═════════════════════════ -->
+<article class="chapter" id="remmi">
+  <header class="chapter-head wrap">
+    <div>
+      <h2>Parts for a fuel-efficient race car</h2>
+      <p class="lead">Remmi-team designs and builds a fuel-efficient vehicle with a single-cylinder combustion engine
+        for Shell Eco-marathon, a Europe-wide competition. I'm a member of the team's board.</p>
+    </div>
+    <figure class="head-img"><img src="img/remmi-vehicle.jpg" alt="Remmi-team vehicle" /></figure>
+  </header>
+
+  <div class="chapter-body">
+    <div class="text">
+
+      <h3>Breather</h3>
+      <p>I designed, modelled and 3D-printed a new breather for the vehicle in SolidWorks.</p>
+      <div class="grid-2">
+        <figure><img src="img/remmi-breather-1.jpg" alt="Breather CAD model" /></figure>
+        <figure><img src="img/remmi-breather-2.jpg" alt="Breather CAD model, second view" /></figure>
+      </div>
+    </div>
+    <aside class="side">
+      <figure class="native"><img src="img/remmi-workshop.jpg" alt="Remmi vehicle in the workshop" /><figcaption>The vehicle in the workshop.</figcaption></figure>
+    </aside>
+  </div>
+</article>
+
+<!-- ═════════════════════════ 06 SHAKKI ═════════════════════════ -->
+<article class="chapter" id="chess">
+  <header class="chapter-head wrap">
+    <div>
+      <h2>A chess set that knows where its pieces are</h2>
+      <p class="lead">I'm designing, modelling and 3D-printing a full chess set, with each piece having its own look and
+        small mechanical features. The board will detect piece moves and run the player clocks.</p>
+    </div>
+    <figure class="head-img"><img src="img/chess-set.jpg" alt="3D-modelled chess set on a board" /></figure>
+  </header>
+
+  <div class="chapter-body">
+    <div class="text">
+
+
+      <h3>Pieces with mechanisms</h3>
+      <p>
+        The knight has a simple mechanism: when the piece is lifted, the horse's legs extend outward via a shaft,
+        and they retract when it's placed back on the board.
+      </p>
+      <div class="grid-2">
+        <figure>
+          <a class="video-thumb" data-yt="oW8f956kfwo" href="https://www.youtube.com/watch?v=oW8f956kfwo"><img src="img/chess-knight-thumb.jpg" alt="Knight render video" /></a>
+          <figcaption>Knight</figcaption>
+        </figure>
+        <figure>
+          <a class="video-thumb" data-yt="VmO_JhmVCO8" href="https://www.youtube.com/watch?v=VmO_JhmVCO8"><img src="img/chess-knight-mechanism-thumb.jpg" alt="Knight mechanism video" /></a>
+          <figcaption>Knight mechanism</figcaption>
+        </figure>
+      </div>
+
+      <h3>Sensing the pieces</h3>
+      <p>
+        Pieces are weighted, and strain gauges under the board read the weight to tell which piece is where.
+        An ESP32 handles the sensing and the clocks. I designed the PCB in KiCAD.
+      </p>
+      <div class="grid-2">
+        <figure><img src="img/chess-pcb-layout.jpg" alt="Chess board PCB layout in KiCAD" /><figcaption>PCB layout (KiCAD)</figcaption></figure>
+        <figure><img src="img/chess-pcb-schematic.jpg" alt="Chess board PCB schematic" /><figcaption>Schematic</figcaption></figure>
+      </div>
+    </div>
+    <aside class="side">
+      <figure><img src="img/chess-bishop.jpg" alt="Bishop chess piece model" /><figcaption>Bishop</figcaption></figure>
+    </aside>
+  </div>
+</article>
+
+<!-- ═════════════════════════ MUUT ═════════════════════════ -->
+<section class="more" id="more">
+  <div class="section-head">
+    <h2>Smaller projects</h2>
+    <span class="label">Control · product design · CAD</span>
+  </div>
+
+  <div class="small-projects">
+    <div>
+      <figure class="native">
+        <a class="video-thumb" data-yt="72AaYRsuyN8" href="https://www.youtube.com/watch?v=72AaYRsuyN8"><img src="img/pid-lighting-thumb.jpg" alt="PID lighting control graph" /></a>
+      </figure>
+      <h3>PID-controlled lighting</h3>
+      <p>
+        An Arduino light controller with a closed-loop PID regulator. It holds a constant light level and reacts
+        immediately to changes in ambient light. In the graph, orange is the setpoint and blue is the measured level.
+      </p>
+    </div>
+    <div>
+      <figure><img src="img/speaker-2.jpg" alt="MuteFrame noise-cancelling speaker concept" style="aspect-ratio:16/9;object-fit:cover" /></figure>
+      <h3>MuteFrame: a noise-cancelling speaker</h3>
+      <p>
+        A product design course concept: a smart speaker for properties next to constant low-frequency noise
+        such as railways and airports. It cancels the rumble with active noise cancellation, PID control and AI.
+        <a href="https://www.youtube.com/watch?v=c1oN9Eom-zY" class="video-link" data-yt="c1oN9Eom-zY">Watch the product video</a>.
+      </p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:56px;font-size:1rem" class="label">Other CAD models</h3>
+  <div class="cad-strip">
+    <figure><img src="img/cad-turbine.jpg" alt="Turbine CAD model" /></figure>
+    <figure><img src="img/cad-excavator-arm.jpg" alt="Excavator arm CAD model" /></figure>
+    <figure><img src="img/cad-bottle.jpg" alt="Bottle CAD model" /></figure>
+    <figure><img src="img/speaker-1.jpg" alt="Speaker design iteration" /></figure>
+    <figure><img src="img/speaker-drawing.jpg" alt="Speaker technical drawing" /></figure>
+    <figure><a class="video-thumb" data-yt="CHUkbBb-v3c" href="https://www.youtube.com/watch?v=CHUkbBb-v3c"><img src="img/cad-video-thumb.jpg" alt="CAD animation video" /></a></figure>
+  </div>
+</section>
+
+<!-- ═════════════════════════ YHTEYS ═════════════════════════ -->
+<footer id="contact">
+  <img class="avatar" src="img/profile-golden-gate.jpg" alt="Jeremia Haapasalmi in San Francisco" />
+  <div class="who">
+    Jeremia Haapasalmi
+    <span>Automation engineering student, Tampere University</span>
+  </div>
+  <nav>
+    <a href="mailto:jeremia.haapasalmi@icloud.com">Email</a>
+    <a href="https://www.linkedin.com/in/jehaa/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/Jereeli" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <button class="close" id="modal-close">Close ✕</button>
+  <div id="modal-content"></div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

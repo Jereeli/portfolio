@@ -1,0 +1,529 @@
+/* ============================================================
+   Jeremia Haapasalmi – portfolio v2
+   Teema: "V2" – kansikuva + projektiluvut (vaalea, tekninen)
+   ============================================================ */
+
+:root {
+  --ink: #16181b;
+  --ink-2: #4a4f57;
+  --ink-3: #868b93;
+  --paper: #ffffff;
+  --paper-2: #f5f5f2;
+  --rule: #e3e3de;
+  --accent: #1f5fa8;        /* yksi aksenttiväri: tekninen sininen */
+  --accent-soft: #e8f0f9;
+
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  --text-w: 680px;
+  --page-w: 1320px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img, video { display: block; max-width: 100%; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; margin: 2.2rem 0 0.6rem; }
+h4 { font-size: 1.05rem; margin: 2rem 0 0.5rem; }
+p { margin: 0 0 1.1rem; }
+
+.mono { font-family: var(--mono); }
+.label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px clamp(16px, 4vw, 40px);
+  font-family: var(--mono); font-size: 0.8rem;
+  color: #fff;
+  transition: background .25s, color .25s, border-color .25s;
+  border-bottom: 1px solid transparent;
+}
+.topbar a { color: inherit; text-decoration: none; }
+.topbar nav { display: flex; gap: clamp(10px, 2vw, 24px); }
+.topbar.solid {
+  background: rgba(255,255,255,.96);
+  color: var(--ink);
+  border-bottom-color: var(--rule);
+}
+.topbar .brand { font-weight: 500; letter-spacing: .04em; }
+@media (max-width: 760px) { .topbar nav a:not(.keep) { display: none; } }
+
+/* ---------- hero (kansikuva) ---------- */
+.hero {
+  position: relative;
+  height: clamp(300px, 50vw, 620px);   /* kuva on 1700×885: robotti rajattu isoksi vasempaan reunaan */
+  display: flex; align-items: flex-end;
+  color: #fff;
+  overflow: hidden;
+  background: #0b0d12;
+}
+.hero > img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 30% 35%;
+}
+.hero::after {               /* tummennus tekstin alle (ei liukuväri-koristetta, vain luettavuus) */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(5,8,14,0) 40%, rgba(5,8,14,.6) 100%);
+}
+.hero-inner {
+  position: relative; z-index: 2;
+  width: 100%; max-width: var(--page-w); margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 48px) clamp(28px, 6vh, 56px);
+}
+/* Leveällä näytöllä teksti oikealle, jotta robotti (kuvan vasen laita) jää näkyviin */
+@media (min-width: 900px) {
+  .hero-text { margin-left: 52%; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+  .hero-index { grid-template-columns: repeat(2, 1fr); }
+}
+/* Puhelimella teksti kuvan alle, jotta robotti näkyy kokonaan */
+@media (max-width: 899px) {
+  .hero { height: auto; display: block; }
+  .hero > img { position: static; height: auto; aspect-ratio: 1700 / 885; object-position: 50% 50%; }
+  .hero::after { display: none; }
+  .hero-inner { padding-top: 20px; padding-bottom: 28px; }
+  .hero-caption { top: calc(100vw * 885 / 1700 - 24px); bottom: auto; }
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  font-weight: 600; letter-spacing: -0.03em; line-height: 1;
+}
+.hero .lede {
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  max-width: 34em; margin: .8rem 0 0; color: rgba(255,255,255,.88);
+}
+.hero-index {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0; border-top: 1px solid rgba(255,255,255,.35);
+  max-width: 900px;
+}
+.hero-index a {
+  color: #fff; text-decoration: none;
+  padding: 12px 12px 12px 0;
+  font-family: var(--mono); font-size: .85rem;
+  border-bottom: 1px solid rgba(255,255,255,.18);
+}
+.hero-index a span { color: rgba(255,255,255,.55); margin-right: 8px; }
+.hero-index a:hover { color: #9cc4f0; }
+.hero-caption {
+  position: absolute; right: clamp(16px, 3vw, 32px); bottom: 14px; z-index: 2;
+  font-family: var(--mono); font-size: .7rem; color: rgba(255,255,255,.6);
+}
+
+/* ---------- 01 COBRA (leveä, monipalstainen) ---------- */
+.wrap { max-width: var(--page-w); margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+.cobra { padding: clamp(48px, 7vw, 88px) 0 clamp(48px, 7vw, 88px); }
+.cobra-quote {
+  display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: clamp(24px, 4vw, 56px);
+  align-items: center; padding-bottom: clamp(32px, 5vw, 56px); margin-bottom: clamp(32px, 5vw, 56px);
+  border-bottom: 1px solid var(--rule);
+}
+.cobra-quote blockquote {
+  margin: 0; font-size: clamp(1.6rem, 3.4vw, 2.75rem); line-height: 1.2;
+  font-weight: 500; letter-spacing: -0.02em;
+}
+.cobra-quote cite {
+  display: block; margin-top: 16px; font-style: normal;
+  font-family: var(--mono); font-size: .8rem; color: var(--accent); letter-spacing: 0;
+}
+.cobra-quote .cert img { aspect-ratio: 3/4; object-fit: cover; box-shadow: 0 0 0 1px var(--rule); }
+.cobra-head {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px); align-items: end;
+}
+.cobra-head h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.03em; margin-bottom: 1rem; }
+.cobra-head .role { color: var(--ink-3); font-size: .92rem; }
+.cobra-head .hero-photo img { width: 100%; max-height: 520px; object-fit: cover; object-position: 50% 45%; }
+.cols-3, .cols-2 { display: grid; gap: clamp(24px, 3.5vw, 48px); margin-top: clamp(32px, 5vw, 56px); align-items: start; }
+.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols-3 h3, .cols-2 h3 { margin-top: 0; }
+.render img { background: var(--paper-2); aspect-ratio: 4/3; object-fit: contain; padding: 12px; }
+.press-title { margin-top: clamp(40px, 6vw, 64px); }
+.press { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.press a { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0; padding: 0; }
+.press .press-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.press .credit { font-family: var(--mono); font-size: .7rem; color: var(--ink-3); margin-top: auto; padding-top: 6px; }
+.press-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.press .summary { font-size: .88rem; color: var(--ink-3); line-height: 1.5; }
+@media (max-width: 900px) {
+  .cobra-quote { grid-template-columns: 1fr 90px; }
+  .cobra-head, .cols-3, .cols-2, .press { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* ---------- luvun yläosa: otsikko + kuva omassa kuvasuhteessaan ---------- */
+.chapter { padding-top: clamp(48px, 7vw, 88px); border-top: 1px solid var(--rule); }
+.chapter-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px); align-items: center;
+}
+.chapter-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); letter-spacing: -0.025em; margin-bottom: 1rem; }
+.chapter-head .lead { margin-bottom: 0; }
+.head-img { display: flex; justify-content: flex-end; }
+.head-img img { width: auto; max-width: 100%; max-height: 440px; background: none; }
+@media (max-width: 900px) {
+  .chapter-head { grid-template-columns: minmax(0, 1fr); }
+  .head-img { justify-content: flex-start; }
+}
+
+/* pienet kuvat näytetään enintään omassa koossaan (ei venytystä) */
+.native img { width: auto; max-width: 100%; max-height: 520px; }
+.native .video-thumb { display: inline-block; }
+.native .video-thumb img { aspect-ratio: auto; }
+.head-img .video-thumb { display: inline-block; }
+.head-img .video-thumb img { aspect-ratio: auto; }
+.video-thumb:hover::after, .video-thumb:focus-visible::after { background: var(--ink); }
+
+/* ---------- neuroverkot (tiivis) ---------- */
+.nn { padding-top: clamp(48px, 7vw, 88px); padding-bottom: clamp(48px, 7vw, 88px); border-top: 1px solid var(--rule); }
+.nn-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.nn h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); letter-spacing: -0.025em; margin-bottom: 1rem; }
+.nn-list { margin: 0; padding-left: 1.1rem; }
+.nn-list li { margin-bottom: .5rem; }
+.nn-list li.todo { list-style: none; margin-left: -1.1rem; }
+.nn-video video { width: 100%; background: #000; }
+@media (max-width: 900px) { .nn-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- luvun kuvanauha (ei enää käytössä) ---------- */
+.chapter { padding-bottom: clamp(40px, 6vw, 80px); }
+.band {
+  position: relative;
+  height: clamp(200px, 34vh, 380px);
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.band > img, .band > video {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.band-title {
+  position: absolute; bottom: 0;
+  left: max(0px, calc((100% - var(--page-w)) / 2));
+  background: var(--paper);
+  padding: 18px 28px 0 clamp(20px, 5vw, 48px);
+  max-width: min(820px, 94%);
+}
+.band-title .num {
+  font-family: var(--mono); font-size: .85rem; color: var(--accent);
+  display: block; margin-bottom: 6px;
+}
+.band-title h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -0.025em; }
+.band-credit {
+  position: absolute; right: 12px; top: 10px;
+  font-family: var(--mono); font-size: .7rem; color: rgba(255,255,255,.85);
+  background: rgba(0,0,0,.35); padding: 2px 8px;
+}
+
+/* ---------- luvun runko: leveä teksti + sivupalsta ---------- */
+.chapter-body {
+  max-width: var(--page-w); margin: 0 auto;
+  padding: 36px clamp(20px, 5vw, 48px) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.chapter-body .text { min-width: 0; }
+.chapter-body .side { display: flex; flex-direction: column; gap: 22px; position: sticky; top: 76px; }
+@media (max-width: 900px) {
+  .chapter-body { grid-template-columns: minmax(0, 1fr); }
+  .chapter-body .side { position: static; }
+}
+
+.lead { font-size: 1.15rem; line-height: 1.55; color: var(--ink); margin-bottom: 1.6rem; }
+
+.facts {
+  display: grid; grid-template-columns: max-content 1fr;
+  gap: 6px 18px; margin: 0 0 2rem; padding: 14px 0;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  font-size: .95rem;
+}
+.facts dt { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); padding-top: 4px; }
+.facts dd { margin: 0; color: var(--ink-2); }
+
+/* ---------- kuvat ---------- */
+figure { margin: 0; }
+figure img, figure video { width: 100%; background: var(--paper-2); cursor: zoom-in; }
+figure video { cursor: default; }
+figcaption { font-size: .82rem; color: var(--ink-3); margin-top: 8px; line-height: 1.5; }
+figcaption .mono { color: var(--ink-2); }
+.wide { margin: 2.2rem 0; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 2rem 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 2rem 0; }
+@media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+.contain img { object-fit: contain; background: var(--paper-2); }
+.ratio-43 img { aspect-ratio: 4/3; object-fit: cover; }
+
+/* ---------- lainaus ---------- */
+.pullquote {
+  margin: 2.6rem 0; padding: 0 0 0 24px;
+  border-left: 3px solid var(--accent);
+}
+.pullquote blockquote {
+  margin: 0; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.35;
+  font-weight: 500; letter-spacing: -0.01em;
+}
+.pullquote cite { display: block; margin-top: 12px; font-style: normal; font-family: var(--mono); font-size: .8rem; color: var(--ink-3); }
+
+/* ---------- huomautus (yrityssalaisuus) ---------- */
+.notice {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--paper-2); border: 1px solid var(--rule);
+  padding: 16px 18px; margin: 2rem 0; font-size: .95rem; color: var(--ink-2);
+}
+.notice .label { white-space: nowrap; padding-top: 3px; color: var(--accent); }
+
+/* ---------- lehtijutut (perustyylit) ---------- */
+.press { display: grid; margin: 1rem 0 1.5rem; }
+.press a { display: grid; border: 1px solid var(--rule); color: var(--ink); text-decoration: none; overflow: hidden; transition: border-color .15s, background .15s; }
+.press a:hover { border-color: var(--accent); background: var(--accent-soft); }
+.press .outlet { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.press .headline { font-size: 1rem; line-height: 1.4; font-weight: 500; }
+
+/* ---------- linkkinapit ---------- */
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.6rem 0; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: .82rem;
+  padding: 9px 14px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none;
+  background: var(--paper); cursor: pointer;
+}
+.btn:hover { background: var(--ink); color: #fff; }
+
+/* ---------- video-pikkukuva ---------- */
+.video-thumb { position: relative; cursor: pointer; display: block; }
+.video-thumb img { cursor: pointer; aspect-ratio: 16/9; object-fit: cover; }
+.video-thumb::after {
+  content: "▶  Play video"; position: absolute; left: 12px; bottom: 12px;
+  font-family: var(--mono); font-size: .75rem; color: #fff; background: rgba(0,0,0,.7); padding: 5px 10px;
+}
+
+/* ---------- välikuva ---------- */
+.interlude {
+  position: relative; height: clamp(260px, 60vh, 640px); overflow: hidden; margin: 0 0 clamp(40px, 8vw, 96px);
+  background: var(--paper-2);
+}
+.interlude img { width: 100%; height: 100%; object-fit: cover; }
+.interlude figcaption { position: absolute; right: 14px; bottom: 10px; color: rgba(255,255,255,.8); font-family: var(--mono); font-size: .72rem; margin: 0; }
+
+/* ---------- pienemmät projektit ---------- */
+.more { max-width: var(--page-w); margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+.section-head { border-top: 1px solid var(--ink); padding-top: 14px; margin-bottom: 28px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.small-projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+.small-projects h3 { margin-top: 16px; font-size: 1.2rem; }
+.small-projects p { font-size: 1rem; color: var(--ink-2); }
+.cad-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin: 18px 0 0; }
+.cad-strip img, .cad-strip .video-thumb img { aspect-ratio: 1/1; object-fit: cover; }
+.cad-strip .video-thumb::after { content: "▶"; padding: 3px 8px; }
+
+/* ---------- alatunniste ---------- */
+footer {
+  max-width: var(--page-w); margin: clamp(60px, 10vw, 120px) auto 0;
+  padding: 36px clamp(20px, 5vw, 48px) 48px;
+  border-top: 1px solid var(--rule);
+  display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center;
+}
+footer .avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; }
+footer .who { font-weight: 600; }
+footer .who span { display: block; font-weight: 400; color: var(--ink-3); font-size: .9rem; }
+footer nav { display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--mono); font-size: .85rem; }
+@media (max-width: 700px) { footer { grid-template-columns: auto 1fr; } footer nav { grid-column: 1 / -1; } }
+
+/* ---------- lightbox / video-modaali ---------- */
+.modal { position: fixed; inset: 0; z-index: 100; background: rgba(10,12,16,.92); display: none; align-items: center; justify-content: center; padding: 4vh 4vw; }
+.modal.open { display: flex; }
+.modal img { max-width: 100%; max-height: 90vh; object-fit: contain; }
+.modal iframe { width: min(1100px, 92vw); aspect-ratio: 16/9; border: 0; }
+.modal iframe.vertical { width: auto; height: min(86vh, 900px); aspect-ratio: 9/16; }
+.modal .close { position: absolute; top: 14px; right: 18px; color: #fff; background: none; border: 1px solid rgba(255,255,255,.5); font-family: var(--mono); font-size: .8rem; padding: 6px 12px; cursor: pointer; }
+
+/* lähdeviite ja lehtijutun render-kuva */
+.source { font-size: .8rem; color: var(--ink-3); margin-top: 1.6rem; }
+sup a { text-decoration: none; font-size: .75em; }
+.press img.contain-img { object-fit: contain; background: var(--paper-2); padding: 10px; }
+
+/* ---------- Cobra: luottamuksellisuus-infolaatikko ---------- */
+.confidential {
+  margin: clamp(28px, 4vw, 48px) 0 0;
+  padding: clamp(18px, 2.4vw, 26px) clamp(20px, 3vw, 32px);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-left: 6px solid var(--accent);
+  max-width: 920px;
+}
+.confidential-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 10px;
+}
+.confidential-label::before {
+  content: ""; width: 10px; height: 12px; border: 2px solid currentColor; border-radius: 2px;
+  box-shadow: inset 0 -5px 0 0 currentColor;
+}
+.confidential p { margin: 0; font-size: 1.05rem; line-height: 1.6; color: var(--ink); }
+.confidential strong { font-weight: 600; }
+
+
+/* ============================================================
+   VISUAALINEN PÄIVITYS 4.12.2026
+   Kaikki tämän lohkon tyylit ovat uusia. Peruminen: palauta
+   ../_backup-v2-ennen-visuaalia/ -kansion tiedostot.
+   ============================================================ */
+
+/* --- lukemisen edistymispalkki --- */
+.progress {
+  position: fixed; top: 0; left: 0; z-index: 60; height: 3px; width: 100%;
+  background: var(--accent); transform-origin: 0 50%; transform: scaleX(0);
+}
+
+/* --- yläpalkki: aktiivinen osio --- */
+.topbar nav a { position: relative; padding: 4px 0; opacity: .85; transition: opacity .2s; }
+.topbar nav a:hover, .topbar nav a.active { opacity: 1; }
+.topbar nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+  background: currentColor; transform: scaleX(0); transition: transform .25s;
+}
+.topbar.solid nav a.active { color: var(--accent); }
+.topbar nav a.active::after, .topbar nav a:hover::after { transform: scaleX(1); }
+
+/* --- profiilinauha kansikuvan alla (profiilikuva nousee kuvan päälle) --- */
+.hero::after { display: none; }
+.hero-caption { bottom: 14px; }
+/* "Portfolio"-otsikko robotin katseen suuntaan (oikealle robotin pään korkeudelle) */
+.hero-title {
+  position: absolute; z-index: 2; margin: 0;
+  left: 50%; top: 54%;
+  font-size: clamp(2.6rem, 9.5vw, 9rem); font-weight: 600; line-height: .9;
+  letter-spacing: -0.045em; color: #fff;
+  text-shadow: 0 0 40px rgba(60, 170, 255, .45), 0 2px 18px rgba(0, 0, 0, .55);
+  animation: title-in 1.1s .2s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes title-in { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@media (max-width: 899px) { .hero-title { top: 50%; left: 52%; } }
+@media (prefers-reduced-motion: reduce) { .hero-title { animation: none; } }
+.profile-band { border-bottom: 1px solid var(--rule); }
+.profile-inner {
+  max-width: var(--page-w); margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px) clamp(28px, 4vw, 44px);
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: clamp(20px, 3vw, 40px); align-items: end;
+}
+.profile-avatar {
+  width: clamp(112px, 12vw, 168px); height: clamp(112px, 12vw, 168px);
+  margin-top: calc(clamp(112px, 12vw, 168px) / -2);
+  position: relative; z-index: 3;
+  border-radius: 50%; object-fit: cover; object-position: 50% 30%;
+  border: 6px solid var(--paper);
+  box-shadow: 0 10px 30px rgba(16, 24, 40, .18);
+}
+.profile-id { padding-top: 18px; }
+.profile-id h1 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -0.03em; line-height: 1.05; }
+.profile-role {
+  margin: .55rem 0 0; font-family: var(--mono); font-size: .8rem; letter-spacing: .02em; color: var(--accent);
+}
+.profile-lede { margin: .7rem 0 0; font-size: clamp(1rem, 1.4vw, 1.15rem); color: var(--ink-2); }
+.profile-links { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 4px; }
+.profile-links a {
+  font-family: var(--mono); font-size: .8rem; text-decoration: none; color: var(--ink);
+  padding: 8px 16px; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper);
+  transition: background .2s, color .2s, border-color .2s;
+}
+.profile-links a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+@media (max-width: 899px) {
+  .profile-inner { grid-template-columns: auto minmax(0, 1fr); }
+  .profile-links { grid-column: 1 / -1; margin-top: 18px; }
+  .hero-caption { top: auto; bottom: 8px; }
+}
+@media (max-width: 520px) {
+  .profile-inner { grid-template-columns: minmax(0, 1fr); }
+  .profile-id { padding-top: 14px; }
+}
+
+/* --- osioiden rytmi: joka toinen luku vaalealla taustalla --- */
+#gripper, #remmi { background: var(--paper-2); border-top-color: transparent; }
+#gripper figure img, #remmi figure img { background: #fff; }
+.chapter-head h2::before, .nn h2::before, .section-head h2::before, .cobra-head h2::before {
+  content: ""; display: block; width: 36px; height: 3px; background: var(--accent);
+  margin-bottom: 18px; border-radius: 2px;
+}
+.section-head { border-top-color: var(--rule); }
+
+/* --- kuvat: pyöristys, varjo ja nosto hiiren alla --- */
+figure img, figure video, .video-thumb, .press a, .cobra-quote .cert img, .confidential, .btn {
+  border-radius: 8px;
+}
+.video-thumb { overflow: hidden; }
+figure img, .press a {
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s;
+}
+figure img:hover, .video-thumb:hover img, .press a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(16, 24, 40, .14), 0 2px 6px rgba(16, 24, 40, .08);
+}
+.video-thumb:hover img { transform: scale(1.03); box-shadow: none; }
+.video-thumb:hover { box-shadow: 0 14px 34px rgba(16, 24, 40, .16); }
+.video-thumb { transition: box-shadow .35s; }
+.hero > img:hover { transform: none; box-shadow: none; }
+
+/* --- videopikkukuva: pyöreä toistopainike keskellä --- */
+.video-thumb::before {
+  content: ""; position: absolute; left: 50%; top: 50%; z-index: 2;
+  width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
+  background: rgba(255,255,255,.92)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%231f5fa8'/%3E%3C/svg%3E")
+    56% 50% / 28px no-repeat;
+  box-shadow: 0 6px 20px rgba(0,0,0,.3);
+  transition: transform .25s, background-color .25s;
+}
+.video-thumb:hover::before { transform: scale(1.1); background-color: #fff; }
+.video-thumb::after { border-radius: 4px; z-index: 2; }
+.cad-strip .video-thumb::before { width: 40px; height: 40px; margin: -20px 0 0 -20px; background-size: 18px; }
+.cad-strip .video-thumb::after { display: none; }
+
+/* --- alatunniste tummaksi nauhaksi --- */
+footer {
+  position: relative; border-top: 0; color: #fff;
+  background: var(--ink);
+  box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax);
+  padding-top: 56px; padding-bottom: 64px;
+}
+footer .avatar { width: 96px; height: 96px; border: 3px solid rgba(255,255,255,.9); }
+footer .who { font-size: 1.25rem; }
+footer .who span { color: rgba(255,255,255,.6); }
+footer nav a {
+  color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.3); transition: background .2s, color .2s;
+}
+footer nav a:hover { background: #fff; color: var(--ink); }
+
+/* --- ilmestymisanimaatio vierittäessä (lisätään JS:llä) --- */
+.reveal { opacity: 0; transform: translateY(8px); transition: opacity .5s ease-out, transform .5s ease-out; }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  figure img, .press a, .video-thumb::before { transition: none; }
+}
