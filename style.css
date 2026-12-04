@@ -13,7 +13,7 @@
   --accent: #1f5fa8;        /* yksi aksenttiväri: tekninen sininen */
   --accent-soft: #e8f0f9;
 
-  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Times New Roman", Tinos, Times, serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
   --text-w: 680px;
@@ -367,21 +367,27 @@ sup a { text-decoration: none; font-size: .75em; }
 
 /* ---------- Cobra: luottamuksellisuus-infolaatikko ---------- */
 .confidential {
+  --cm: var(--accent);   /* kulmamerkkien väri */
+  --cl: 14px;            /* kulmamerkin pituus */
+  --cw: 2px;             /* kulmamerkin paksuus */
   margin: clamp(28px, 4vw, 48px) 0 0;
-  padding: clamp(18px, 2.4vw, 26px) clamp(20px, 3vw, 32px);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent);
-  border-left: 6px solid var(--accent);
+  padding: clamp(18px, 2.4vw, 24px) clamp(20px, 3vw, 28px);
   max-width: 920px;
+  background:
+    linear-gradient(var(--cm), var(--cm)) top left / var(--cl) var(--cw),
+    linear-gradient(var(--cm), var(--cm)) top left / var(--cw) var(--cl),
+    linear-gradient(var(--cm), var(--cm)) top right / var(--cl) var(--cw),
+    linear-gradient(var(--cm), var(--cm)) top right / var(--cw) var(--cl),
+    linear-gradient(var(--cm), var(--cm)) bottom left / var(--cl) var(--cw),
+    linear-gradient(var(--cm), var(--cm)) bottom left / var(--cw) var(--cl),
+    linear-gradient(var(--cm), var(--cm)) bottom right / var(--cl) var(--cw),
+    linear-gradient(var(--cm), var(--cm)) bottom right / var(--cw) var(--cl);
+  background-repeat: no-repeat;
 }
 .confidential-label {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: block;
   font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 10px;
-}
-.confidential-label::before {
-  content: ""; width: 10px; height: 12px; border: 2px solid currentColor; border-radius: 2px;
-  box-shadow: inset 0 -5px 0 0 currentColor;
+  color: var(--accent); margin-bottom: 8px;
 }
 .confidential p { margin: 0; font-size: 1.05rem; line-height: 1.6; color: var(--ink); }
 .confidential strong { font-weight: 600; }
@@ -472,7 +478,7 @@ sup a { text-decoration: none; font-size: .75em; }
 .section-head { border-top-color: var(--rule); }
 
 /* --- kuvat: pyöristys, varjo ja nosto hiiren alla --- */
-figure img, figure video, .video-thumb, .press a, .cobra-quote .cert img, .confidential, .btn {
+figure img, figure video, .video-thumb, .press a, .cobra-quote .cert img, .btn {
   border-radius: 8px;
 }
 .video-thumb { overflow: hidden; }
